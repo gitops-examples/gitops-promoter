@@ -1,8 +1,6 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
-  labels:
-    signer: ocplab
   name: petclinic
 spec:
   progressDeadlineSeconds: 600
@@ -34,7 +32,7 @@ spec:
               - name: route-name
                 value: petclinic-canary
               - name: route-url
-                value: https://petclinic-canary-petclinic-dev.apps.home.ocplab.com/
+                value: https://petclinic-canary-petclinic-dev.${APPS_INGRESS}/
         - setWeight: 100
   template:
     metadata:

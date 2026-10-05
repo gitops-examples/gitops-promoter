@@ -10,4 +10,4 @@ spec:
     matchLabels:
       app: petclinic
   url:
-    template: https://argocd-server-argocd.apps.hub.ocplab.com/applications/petclinic-argocd/petclinic-{{ .Environment | base }}
+    template: https://${ARGOCD_HOST}/applications/petclinic-argocd/petclinic-{{ .Environment | base }}

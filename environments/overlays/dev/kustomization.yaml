@@ -11,7 +11,7 @@ patches:
   - patch: |
       - op: replace
         path: /spec/strategy/canary/steps/1/analysis/args/2/value
-        value: https://petclinic-canary-petclinic-dev.apps.home.ocplab.com/
+        value: https://petclinic-canary-petclinic-dev.${APPS_INGRESS}/
     target:
       kind: Rollout
       name: petclinic
