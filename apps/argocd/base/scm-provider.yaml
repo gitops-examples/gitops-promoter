@@ -1,0 +1,10 @@
+apiVersion: promoter.argoproj.io/v1alpha1
+kind: ScmProvider
+metadata:
+  name: petclinic
+spec:
+  secretRef:
+    name: gitops-promoter-github-app
+  github:
+    appID: <app-id>
+    installationID: <github-id>

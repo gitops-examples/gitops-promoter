@@ -1,0 +1,74 @@
+---
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerTemplate
+metadata:
+  name: petclinic-webhook
+spec:
+  resourcetemplates:
+    - apiVersion: tekton.dev/v1
+      kind: PipelineRun
+      metadata:
+        annotations:
+          argocd.argoproj.io/compare-options: IgnoreExtraneous
+          argocd.argoproj.io/sync-options: Prune=false
+        labels:
+          tekton.dev/pipeline: petclinic
+        generateName: petclinic-webhook-
+      spec:
+        pipelineRef:
+          name: petclinic
+        timeouts:
+          pipeline: 1h0m0s
+        params:
+          - name: SOURCE_GIT_REVISION
+            value: master
+          - name: SOURCE_GIT_URL
+            value: https://github.com/redhat-developer-demos/quarkus-petclinic
+          - name: IMAGE_DEST_URL
+            value: quay.io/gnunn/quarkus-petclinic
+        workspaces:
+          - name: git-source
+            persistentVolumeClaim:
+              claimName: source
+          - name: m2-cache
+            persistentVolumeClaim:
+              claimName: m2-cache
+          - name: acs-central
+            secret:
+              secretName: acs-central
+          - name: upload-sbom
+            secret:
+              secretName: upload-sbom
+          - name: slack-deployments-webhook
+            secret:
+              secretName: slack-deployments-webhook
+---
+apiVersion: triggers.tekton.dev/v1beta1
+kind: EventListener
+metadata:
+  name: petclinic
+spec:
+  serviceAccountName: pipeline
+  triggers:
+    - name: petclinic-webhook
+      template:
+        ref: petclinic-webhook
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: petclinic
+  labels:
+    app.kubernetes.io/managed-by: EventListener
+    app.kubernetes.io/part-of: petclinic
+    eventlistener: petclinic
+spec:
+  port:
+    targetPort: 8080
+  to:
+    kind: Service
+    name: el-petclinic
+    weight: 100
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
