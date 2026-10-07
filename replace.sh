@@ -3,6 +3,8 @@
 # Exit immediately if a command exits with a non-zero status
 set -e
 
+source ./vars.sh
+
 # Check if a target directory is provided
 TARGET_DIR="${1:-.}"
 
