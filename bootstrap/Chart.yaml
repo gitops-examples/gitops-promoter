@@ -1,0 +1,10 @@
+apiVersion: v2
+name: gitops-promoter
+version: 0.1.0
+description: Chart for provisioning GitOps Promoter demo
+type: application
+kubeVersion: '>=1.32.1'
+sources:
+ - https://github.com/gitops-examples/gitops-promoter
+maintainers:
+- name: Gerald Nunn
