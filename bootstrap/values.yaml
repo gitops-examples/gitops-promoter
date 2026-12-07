@@ -1,6 +1,10 @@
 quay:
   url: quay.io/gnunn/quarkus-petclinic
 
+github:
+  appId: xxxxxx
+  installId: xxxxx
+
 # These are the values provided by field source content
 aap:
     adminPassword: null

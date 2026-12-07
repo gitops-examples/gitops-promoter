@@ -13,6 +13,11 @@ spec:
     path: apps/argocd/base
     repoURL: "{{ .Values.gitops.repoURL }}"
     targetRevision: HEAD
+    helm:
+      values: |
+        github:
+          org: {{ $github.org }}
+        {{- toYaml .Values | nindent 8 }}
   syncPolicy:
     automated:
       enabled: true
