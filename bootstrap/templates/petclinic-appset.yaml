@@ -19,7 +19,7 @@ spec:
       labels:
         env: '{{ `{{ .env }}` }}'
         app: petclinic
-      name: petclinic-'{{ `{{ .env }}` }}'
+      name: petclinic-{{ `{{ .env }}` }}
     spec:
       project: "petclinic"
       sourceHydrator:
@@ -30,16 +30,16 @@ spec:
           helm:
             values: |
               env: '{{ `{{ .env }}` }}'
-              {{- toYaml .Values | nindent 12 }}
+              {{- toYaml .Values | nindent 6 }}
         hydrateTo:
-          targetBranch: "environment/'{{ `{{ .env }}` }}'-next"
+          targetBranch: "environment/{{ `{{ .env }}` }}-next"
         syncSource:
           repoURL: '{{ .Values.gitops.repoURL }}'
-          targetBranch: "environment/'{{ `{{ .env }}` }}'"
+          targetBranch: "environment/{{ `{{ .env }}` }}"
           path: "apps/petclinic"
       destination:
         name: in-cluster
-        namespace: petclinic-'{{ `{{ .env }}` }}'
+        namespace: petclinic-{{ `{{ .env }}` }}
       syncPolicy:
         automated:
           enabled: true
