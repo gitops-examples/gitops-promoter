@@ -15,8 +15,6 @@ spec:
     targetRevision: HEAD
     helm:
       values: |
-        github:
-          org: {{ include "github.org" . }}
         {{- toYaml .Values | nindent 8 }}
   syncPolicy:
     automated:
