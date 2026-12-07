@@ -25,7 +25,7 @@ spec:
       sourceHydrator:
         drySource:
           repoURL: '{{ .Values.gitops.repoURL }}'
-          path: 'petclinic'
+          path: 'apps/petclinic'
           targetRevision: HEAD
           helm:
             values: |
