@@ -10,7 +10,7 @@ spec:
     namespace: petclinic-argocd
   project: petclinic
   source:
-    path: apps/argocd/base
+    path: apps/argocd
     repoURL: "{{ .Values.gitops.repoURL }}"
     targetRevision: HEAD
     helm:
