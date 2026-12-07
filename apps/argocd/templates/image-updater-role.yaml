@@ -16,8 +16,8 @@ metadata:
   name: image-updater-github
 subjects:
 - kind: ServiceAccount
-  name: argocd-argocd-image-updater-controller
-  namespace: argocd
+  name: openshift-gitops-argocd-image-updater-controller
+  namespace: openshift-gitops
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role

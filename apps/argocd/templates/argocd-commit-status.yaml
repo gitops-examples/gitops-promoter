@@ -10,4 +10,4 @@ spec:
     matchLabels:
       app: petclinic
   url:
-    template: https://openshift-gitops-server-openshift-gitops.{{ deployer.domain }}/applications/petclinic-argocd/petclinic-{{ .Environment | base }}
+    template: https://openshift-gitops-server-openshift-gitops.{{ .Values.deployer.domain }}/applications/petclinic-argocd/petclinic-{{ .Environment | base }}

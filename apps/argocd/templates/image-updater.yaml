@@ -16,10 +16,10 @@ spec:
             updateStrategy: newest-build
           manifestTargets:
             kustomize:
-              name: "{{ gitops.repoURL }}"
+              name: "{{ .Values.gitops.repoURL }}"
       writeBackConfig:
         method: "git:secret:petclinic-argocd/github"
         gitConfig:
           branch: "main"
-          repository: "{{ gitops.repoURL }}"
+          repository: "{{ .Values.gitops.repoURL }}"
           writeBackTarget: "kustomization:/apps/petclinic/base"
