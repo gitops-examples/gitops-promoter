@@ -1,0 +1,49 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  generation: 2
+  name: petclinic
+  namespace: openshift-gitops
+spec:
+  description: petclinic project
+  destinations:
+  - name: in-cluster
+    namespace: petclinic-argocd
+  - name: in-cluster
+    namespace: petclinic-ci
+  - name: in-cluster
+    namespace: petclinic-dev
+  - name: in-cluster
+    namespace: petclinic-prod
+  - name: in-cluster
+    namespace: petclinic-stage
+  - name: in-cluster
+    namespace: petclinic-argocd
+  roles:
+  - description: petclinic admins
+    groups:
+    - petclinic-admins
+    name: admin
+    policies:
+    - p, proj:petclinic:admin, applications, *, petclinic/*, allow
+    - p, proj:petclinic:admin, applicationsets, *, petclinic/*, allow
+    - p, proj:petclinic:admin, exec, create, petclinic/*, allow
+  - description: petclinic users
+    groups:
+    - petclinic-users
+    name: user
+    policies:
+    - p, proj:petclinic:user, applications, get, petclinic/*, allow
+    - p, proj:petclinic:user, applications, sync, petclinic/*, allow
+    - p, proj:petclinic:user, applicationsets, get, petclinic/*, allow
+  - description: Pipeline accounts
+    groups:
+    - petclinic-pipeline
+    name: pipeline
+    policies:
+    - p, proj:petclinic:pipeline, applications, get, petclinic/*, allow
+    - p, proj:petclinic:pipeline, applications, sync, petclinic/*, allow
+  sourceNamespaces:
+  - petclinic-argocd
+  sourceRepos:
+  - '*'
