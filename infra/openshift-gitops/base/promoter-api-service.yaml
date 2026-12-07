@@ -11,14 +11,7 @@ metadata:
     app.kubernetes.io/name: argocd-promoter-apiserver
     app.kubernetes.io/part-of: promoter
   name: argocd-promoter-apiserver
-  namespace: argocd
 spec:
-  clusterIP: 172.30.124.142
-  clusterIPs:
-    - 172.30.124.142
-  ipFamilies:
-    - IPv4
-  ipFamilyPolicy: SingleStack
   ports:
     - name: https
       port: 443
