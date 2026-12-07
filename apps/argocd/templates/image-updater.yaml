@@ -8,7 +8,7 @@ spec:
     - namePattern: "petclinic-*"
       images:
         - alias: "quarkus-petclinic"
-          imageName: "{{ quay.url }}:ddf1cd6-3H6MBhb6WwzGBsm1lSi4i6kbymH"
+          imageName: "{{ .Values.quay.url }}:ddf1cd6-3H6MBhb6WwzGBsm1lSi4i6kbymH"
           commonUpdateSettings:
             allowTags: "regexp:^[0-9a-fA-F]{7,40}-[0-9a-zA-Z]{27}$"
             ignoreTags:
