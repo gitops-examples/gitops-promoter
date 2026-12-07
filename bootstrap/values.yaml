@@ -1,0 +1,34 @@
+quay:
+  url: quay.io/gnunn/quarkus-petclinic
+
+# These are the values provided by field source content
+aap:
+    adminPassword: null
+    adminUser: null
+    url: null
+bases:
+    aap: false
+    rhoai: false
+    virt: false
+deployer:
+    apiUrl: https://api.cluster-hbzdd.dyn.redhatworkshops.io:6443
+    domain: apps.cluster-hbzdd.dyn.redhatworkshops.io
+gitops:
+    path: bootstrap
+    repoURL: https://github.com/gitops-examples/gitops-promoter
+    revision: main
+guid: hbzdd-1
+keycloak:
+    adminPassword: xxxxxx
+    adminUser: temp-admin
+    consoleUrl: https://sso.apps.cluster-hbzdd.dyn.redhatworkshops.io
+litemaas:
+    enabled: false
+openshift:
+    adminPassword: xxxxxx
+    adminUsername: admin
+    consoleUrl: https://console-openshift-console.apps.cluster-hbzdd.dyn.redhatworkshops.io
+rhoai:
+    dashboardUrl: null
+user:
+    count: 0

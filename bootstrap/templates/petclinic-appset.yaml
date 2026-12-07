@@ -1,0 +1,47 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: petclinic
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: stage
+          - env: prod
+  ignoreApplicationDifferences:
+    - jsonPointers:
+        - /spec/syncPolicy/automated
+  template:
+    metadata:
+      labels:
+        env: '{{ `{{ .env }}` }}'
+        app: petclinic
+      name: petclinic-'{{ `{{ .env }}` }}'
+    spec:
+      project: "petclinic"
+      sourceHydrator:
+        drySource:
+          repoURL: '{{ .Values.gitops.repoURL }}'
+          path: 'petclinic'
+          targetRevision: HEAD
+          helm:
+            values: |
+              env: '{{ `{{ .env }}` }}'
+              '{{ `{{ - toYaml .Values | nindent 6 }}` }}'
+        hydrateTo:
+          targetBranch: "environment/'{{ `{{ .env }}` }}'-next"
+        syncSource:
+          repoURL: '{{ .Values.gitops.repoURL }}'
+          targetBranch: "environment/'{{ `{{ .env }}` }}'"
+          path: "apps/petclinic"
+      destination:
+        name: in-cluster
+        namespace: petclinic-'{{ `{{ .env }}` }}'
+      syncPolicy:
+        automated:
+          enabled: true
+          selfHeal: true
+          prune: true

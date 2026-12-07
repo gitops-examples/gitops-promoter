@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  labels:
+    promoter.argoproj.io/has-promotionstrategy: "true"
+  name: petclinic-argocd
+spec:
+  destination:
+    name: in-cluster
+    namespace: petclinic-argocd
+  project: petclinic
+  source:
+    path: apps/argocd/base
+    repoURL: "{{ .Values.gitops.repoURL }}"
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true

@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: petclinic-ci
+spec:
+  destination:
+    name: in-cluster
+    namespace: petclinic-ci
+  project: petclinic
+  source:
+    path: apps/ci/base
+    repoURL: "{{ .Values.gitops.repoURL }}"
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
