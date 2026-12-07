@@ -5,6 +5,6 @@ metadata:
 spec:
   github:
     name: petclinic
-    owner: ${GITHUB_ORG}
+    owner: "{{ .Values.github.org }}"
   scmProviderRef:
     name: petclinic

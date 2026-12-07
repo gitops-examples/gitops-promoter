@@ -21,5 +21,5 @@ spec:
         method: "git:secret:petclinic-argocd/github"
         gitConfig:
           branch: "main"
-          repository: "https://github.com/{{ $github.org }} /petclinic.git"
+          repository: "{{ gitops.repoURL }}"
           writeBackTarget: "kustomization:/apps/petclinic/base"

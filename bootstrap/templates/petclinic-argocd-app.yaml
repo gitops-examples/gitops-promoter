@@ -16,7 +16,7 @@ spec:
     helm:
       values: |
         github:
-          org: {{ $github.org }}
+          org: {{ include "github.org" . }}
         {{- toYaml .Values | nindent 8 }}
   syncPolicy:
     automated:
