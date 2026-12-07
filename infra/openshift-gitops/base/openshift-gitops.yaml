@@ -48,9 +48,9 @@ spec:
     - name: ENABLE_WEBHOOK
       value: "true"
     - name: ARGOCD_NAMESPACE
-      value: argocd
+      value: openshift-gitops
     - name: IMAGE_UPDATER_WATCH_NAMESPACES
-      value: argocd,petclinic-argocd
+      value: openshift-gitops,petclinic-argocd
     - name: DISABLE_TLS
       value: "true"
   sso:
