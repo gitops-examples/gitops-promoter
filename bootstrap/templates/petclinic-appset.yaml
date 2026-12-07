@@ -30,7 +30,7 @@ spec:
           helm:
             values: |
               env: '{{ `{{ .env }}` }}'
-              '{{ `{{- toYaml .Values | nindent 12 }}` }}'
+              {{- toYaml .Values | nindent 12 }}
         hydrateTo:
           targetBranch: "environment/'{{ `{{ .env }}` }}'-next"
         syncSource:
