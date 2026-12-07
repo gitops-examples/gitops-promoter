@@ -5,8 +5,9 @@ namespace: petclinic-argocd
 
 resources:
   - image-updater-role.yaml
-  - github-external-secret.yaml
-  - gitops-promoter-github-app-key.yaml
+  # - Have user provide these manually?
+  # - github-external-secret.yaml
+  # - gitops-promoter-github-app-key.yaml
   - scm-provider.yaml
   - git-repository.yaml
   - image-updater.yaml
