@@ -1,7 +1,6 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  generation: 2
   name: petclinic
   namespace: openshift-gitops
 spec:
