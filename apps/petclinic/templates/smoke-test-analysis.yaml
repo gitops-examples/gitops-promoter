@@ -27,9 +27,9 @@ spec:
           insecure: true
           headers:
             - key: Authorization
-              value: "Bearer {{args.api-token}}"
+              value: "Bearer {{ `{{args.api-token}}` }}"
           query: |
-            irate(haproxy_backend_http_responses_total{exported_namespace='{{ args.namespace }}', route=~"{{ args.route-name }}", code="5xx"}[1m]) > 5 or on() vector(0)
+            irate(haproxy_backend_http_responses_total{exported_namespace='{{ `{{ args.namespace }}` }}', route=~"{{` {{ args.route-name }}` }}", code="5xx"}[1m]) > 5 or on() vector(0)
     - name: run-load
       provider:
         job:
@@ -41,5 +41,5 @@ spec:
                   - name: siege
                     image: quay.io/gnunn/tools:latest
                     command: [sh, -c]
-                    args: ["siege -c 20 -d5 -t2M -v http://{{args.route-url}}"]
+                    args: ["siege -c 20 -d5 -t2M -v http://{{ `{{args.route-url}}` }}"]
                 restartPolicy: Never
