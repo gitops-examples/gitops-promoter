@@ -38,6 +38,22 @@ spec:
           value: "$(params.SOURCE_GIT_REVISION)"
         - name: DELETE_EXISTING
           value: "true"
+    - name: generate-id
+      taskRef:
+        kind: Task
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: generate-build-id
+          - name: namespace
+            value: petclinic-ci
+      runAfter:
+        - clone
+      workspaces:
+        - name: source
+          workspace: git-source          
     - name: compile
       taskRef:
         kind: Task
