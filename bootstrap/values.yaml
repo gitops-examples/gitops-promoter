@@ -1,11 +1,15 @@
+# Change these values for your org
 quay:
   url: quay.io/gnunn/quarkus-petclinic
 
 github:
-  appId: xxxxxx
-  installId: xxxxx
+  appId: 6139206
+  installId: 190998333
+  org: gitops-examples
 
-# These are the values provided by field source content
+# These are the values provided by field source content, left here
+# and commented out as an example
+
 # aap:
 #     adminPassword: null
 #     adminUser: null
