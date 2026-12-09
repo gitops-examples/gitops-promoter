@@ -11,6 +11,9 @@ spec:
     path: apps/ci/base
     repoURL: "{{ .Values.gitops.repoURL }}"
     targetRevision: HEAD
+    helm:
+      values: |
+        {{- toYaml .Values | nindent 8 }}
   syncPolicy:
     automated:
       enabled: true

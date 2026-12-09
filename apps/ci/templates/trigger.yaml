@@ -23,9 +23,9 @@ spec:
           - name: SOURCE_GIT_REVISION
             value: master
           - name: SOURCE_GIT_URL
-            value: https://github.com/${GITHUB_ORG}/quarkus-petclinic
+            value: https://github.com/gnunn-gitops/quarkus-petclinic
           - name: IMAGE_DEST_URL
-            value: ${IMAGE_REPOSITORY}
+            value: "{{ .Values.quay.url }}"
         workspaces:
           - name: git-source
             persistentVolumeClaim:
