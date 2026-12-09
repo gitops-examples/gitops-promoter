@@ -6,5 +6,5 @@ spec:
   secretRef:
     name: gitops-promoter-github-app
   github:
-    appID: "{{ .Values.github.appId }}"
-    installationID: "{{ .Values.github.installId }}"
+    appID: {{ .Values.github.appId }}
+    installationID: {{ .Values.github.installId }}
