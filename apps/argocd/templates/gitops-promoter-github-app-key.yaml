@@ -5,11 +5,12 @@ metadata:
 spec:
   refreshInterval: 1h
   secretStoreRef:
-    name: petclinic
+    name: cluster
     kind: ClusterSecretStore
   target:
     creationPolicy: Owner
   data:
   - secretKey: githubAppPrivateKey
     remoteRef:
-      key: GITOPS_PROMOTER_GITHUB_KEY
+      key: github
+      property: githubAppPrivateKey
