@@ -8,7 +8,7 @@ spec:
     namespace: petclinic-ci
   project: petclinic
   source:
-    path: apps/ci/base
+    path: apps/ci
     repoURL: "{{ .Values.gitops.repoURL }}"
     targetRevision: HEAD
     helm:
