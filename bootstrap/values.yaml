@@ -3,8 +3,8 @@ quay:
   url: quay.io/gnunn/quarkus-petclinic
 
 github:
-  appId: 6139206
-  installId: 190998333
+  appId: "6139206"
+  installId: "190998333"
   org: gitops-examples
 
 # These are the values provided by field source content, left here
