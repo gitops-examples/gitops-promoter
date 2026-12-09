@@ -32,7 +32,7 @@ spec:
               - name: route-name
                 value: petclinic-canary
               - name: route-url
-                value: https://petclinic-canary-petclinic-dev.${APPS_INGRESS}/
+                value: https://petclinic-canary-petclinic-dev.{{ .Values.deployer.domain }}/
         - setWeight: 100
   template:
     metadata:
@@ -43,7 +43,7 @@ spec:
         signer: ocplab
     spec:
       containers:
-        - image: quay.io/gnunn/quarkus-petclinic:latest
+        - image: quay.io/gnunn/quarkus-petclinic:{{ .Values.imageTag }}
           imagePullPolicy: Always
           env:
             - name: QUARKUS_DATASOURCE_JDBC_URL

@@ -8,18 +8,18 @@ spec:
     - namePattern: "petclinic-*"
       images:
         - alias: "quarkus-petclinic"
-          imageName: "{{ .Values.quay.url }}:ddf1cd6-3H6MBhb6WwzGBsm1lSi4i6kbymH"
+          imageName: "{{ .Values.quay.url }}:latest"
           commonUpdateSettings:
             allowTags: "regexp:^[0-9a-fA-F]{7,40}-[0-9a-zA-Z]{27}$"
             ignoreTags:
               - "latest"
             updateStrategy: newest-build
           manifestTargets:
-            kustomize:
-              name: "{{ .Values.gitops.repoURL }}"
+            helm:
+              tag: "imageTag"
       writeBackConfig:
         method: "git:secret:petclinic-argocd/github"
         gitConfig:
           branch: "main"
           repository: "{{ .Values.gitops.repoURL }}"
-          writeBackTarget: "kustomization:/apps/petclinic/base"
+          writeBackTarget: "helmvalues:/apps/petclinic/values.yaml"
